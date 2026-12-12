@@ -16,7 +16,7 @@
    global memory too: each thread has PG_H_FRAME bytes from PG_H_LOCAL + its index in the grid times that. */
 #ifndef AMD_PG_H
 #define AMD_PG_H
-#include "../sass/px.h"
+#include "../../sass/px.h"
 #include "gcn.h"
 
 /* the hidden arguments, from the kernarg offset pg_kernel.hidden */

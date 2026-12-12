@@ -1,13 +1,13 @@
 #!/bin/sh
-# ptxpack.sh DIR: the packed module text (cuda/include/mcuda_pack.h). Every tests/cuda/NAME.cu is compiled by DIR/mcc at each
+# ptxpack.sh DIR: the packed module text (cuda/include/mcuda_pack.h). Every cuda/tests/cuda/NAME.cu is compiled by DIR/mcc at each
 # --cuda-ptx-pack level (1 MPZ, 2 MPY greedy = the default, 3 MPY optimal) with --ptx-out and its main renamed, linked with
-# tests/ptxpack/check.c and mcudahw, and must unpack to exactly the --ptx-out text and refuse damaged copies; --cuda-ptx-raw
+# cuda/tests/ptxpack/check.c and mcudahw, and must unpack to exactly the --ptx-out text and refuse damaged copies; --cuda-ptx-raw
 # and --cuda-ptx-pack=0 must leave the text plain. No GPU: nothing is launched.
-D=${1:?DIR}; S=tests/cuda; T=build/test/ptxpack; mkdir -p $T
+D=${1:?DIR}; S=cuda/tests/cuda; T=build/test/ptxpack; mkdir -p $T
 pass=0; fail=0
 CU="-isystem $D/cudahw/include -include $D/cudahw/include/mcuda_device.h"
 INC="-I$D/cudahw/include"
-$D/mcc -mglibc $INC -c tests/ptxpack/check.c -o $T/check.o > $T/check.log 2>&1 || { echo "FAIL ptxpack check.c: $(tail -2 $T/check.log)"; exit 1; }
+$D/mcc -mglibc $INC -c cuda/tests/ptxpack/check.c -o $T/check.o > $T/check.log 2>&1 || { echo "FAIL ptxpack check.c: $(tail -2 $T/check.log)"; exit 1; }
 for L in 1 2 3; do
   case $L in 1) magic=MPZ;; *) magic=MPY;; esac
   for f in $S/*.cu; do

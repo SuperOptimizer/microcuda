@@ -1,4 +1,4 @@
-/* tests/tc5/tmap.cu (tests/tc5.sh): TMA (cp.async.bulk.tensor, sm_90 on) box loads and stores against a reference of
+/* cuda/tests/tc5/tmap.cu (cuda/tests/tc5.sh): TMA (cp.async.bulk.tensor, sm_90 on) box loads and stores against a reference of
    their layout: a 3-D bf16-sized tensor with padded rows, boxes partly outside it (zeros there), swizzle none / 32 / 64 /
    128 bytes, the mbarrier's transaction bytes expected before (arrive.expect_tx) and after (expect_tx after the copy is
    issued) the copy; the store writes the box back to a second tensor, the part inside it only. A 1-D cp.async.bulk too.

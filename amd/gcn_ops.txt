@@ -1,4 +1,4 @@
-# gcn_ops.txt: the instructions the AMD back end emits: FORMAT and a sample in gfx10's syntax. amd/mkoptab.py
+# gcn_ops.txt: the instructions the AMD back end emits: FORMAT and a sample in gfx10's syntax. cuda/amd/mkoptab.py
 # makes gcn_optab.h of it: each one's opcode on gfx10 (RDNA2), gfx11 (RDNA3), gfx12 (RDNA4) and gfx942 (CDNA3), as
 # AMD's ISA manuals give them (the script reads them back from an assembler to check; nothing needs one to build).
 SOP2 s_add_u32 s0, s1, s2

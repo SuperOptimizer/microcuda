@@ -1,4 +1,4 @@
-/* asanshim.c: what cuda/ takes from mcc's own C library, for tests/asanrt.sh (the run time built against the system's) */
+/* asanshim.c: what cuda/ takes from mcc's own C library, for cuda/tests/asanrt.sh (the run time built against the system's) */
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <xmmintrin.h>

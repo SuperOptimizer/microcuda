@@ -1,17 +1,17 @@
 #!/bin/sh
-# gpumcc.sh [test...]: the CUDA programs of tests/cuda (NAME.cu with NAME.exp, which came from nvcc on a GPU)
+# gpumcc.sh [test...]: the CUDA programs of cuda/tests/cuda (NAME.cu with NAME.exp, which came from nvcc on a GPU)
 # compiled by mcc for x86-64 Linux, the device half as mcc's PTX, linked with mcudahw (cuda/hw: the run time on
 # NVIDIA's driver) and run on a machine with a GPU; what each prints must be NAME.exp.
 #   CUDA_SSH="ssh -p PORT user@host"   the machine (its directory /root/ptxrun is used)
 #   MCC=build/stage0/mcc               the compiler, run here
 #   POD_MCC=/path/to/mcc               a native mcc on that machine: then everything is its work there (the run
-#                                      time by mkcuda.sh's hw mode, the tests compiled and linked by it)
+#                                      time by cuda/mkcuda.sh's hw mode, the tests compiled and linked by it)
 # Without POD_MCC the objects are made here and linked there by the machine's gcc against its C library; the
 # run time is compiled there by gcc too (with libc/src/f16.c, the half-float helpers that mcc's objects call);
 # its device library (cuda/hw/mklib.sh) is made here.
 : ${CUDA_SSH:?set CUDA_SSH to the ssh command of a machine with a GPU}
 MCC=${MCC:-build/stage0/mcc}
-S=tests/cuda
+S=cuda/tests/cuda
 T=build/test/cuda/gpumcc
 R=/root/ptxrun
 mkdir -p $T
@@ -19,10 +19,10 @@ if [ $# -gt 0 ]; then tests="$*"; else
     tests=$(for f in $S/*.cu; do n=$(basename $f .cu); [ -f $S/$n.exp ] && echo $n; done)
 fi
 if [ -n "$POD_MCC" ]; then
-    COPYFILE_DISABLE=1 tar --no-xattrs -cf - mkcuda.sh cuda/hw cuda/include cuda/devinc cuda/errtab.h cuda/algo.c cuda/mc.h libc/src/f16.c \
+    COPYFILE_DISABLE=1 tar --no-xattrs -cf - cuda/mkcuda.sh cuda/hw cuda/include cuda/devinc cuda/errtab.h cuda/algo.c cuda/mc.h libc/src/f16.c \
         libc/src/math.c libc/src/mathd.c libc/src/mathx.c libc/src/mathimpl.h libc/src/mathtab.h libc/src/mathin.h libc/src/int128.c \
         $(for t in $tests; do echo $S/$t.cu; done) | \
-        $CUDA_SSH "rm -rf $R/tree && mkdir -p $R/tree $R/inst $R/t && cd $R/tree && tar xf - 2>/dev/null; sh mkcuda.sh $POD_MCC $R/inst hw" || { echo "the run time does not build"; exit 1; }
+        $CUDA_SSH "rm -rf $R/tree && mkdir -p $R/tree $R/inst $R/t && cd $R/tree && tar xf - 2>/dev/null; sh cuda/mkcuda.sh $POD_MCC $R/inst hw" || { echo "the run time does not build"; exit 1; }
 else
     sh cuda/hw/mklib.sh $MCC $(dirname $MCC) $T/lib.c || { echo "the device library does not build"; exit 1; }
     COPYFILE_DISABLE=1 tar --no-xattrs -cf - cuda/hw cuda/include cuda/errtab.h cuda/algo.c cuda/mc.h libc/src/f16.c -C $T lib.c | $CUDA_SSH "rm -rf $R/src && mkdir -p $R/src $R/t && cd $R/src && tar xf - && \

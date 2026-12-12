@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # gen.py DIR: writes the generated tests g_*.ptx and what they must print, g_*.exp, into DIR. The expected
 # values come from the reference semantics written here (exact rational arithmetic for floating point), not
-# from the engine. The files it wrote are kept in tests/cuda; this is how to make them again.
+# from the engine. The files it wrote are kept in cuda/tests/cuda; this is how to make them again.
 # The same files run on a real GPU (gpuptx.sh) print the same: where the hardware and the manual differ, the
 # hardware is what is written here (gpuptx.txt has the list).
 import sys, struct, math, re

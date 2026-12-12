@@ -1,4 +1,4 @@
-/* tests/tc5/tmp.cu (tests/tc5.sh; on the CPU with CM = CN = CL = 1): a persistent tcgen05 GEMM (bf16 KIND 0, e4m3 KIND 1): C [M][NN] = A [M][K] B [NN][K]^T, tiles 128 x N, clusters of
+/* cuda/tests/tc5/tmp.cu (cuda/tests/tc5.sh; on the CPU with CM = CN = CL = 1): a persistent tcgen05 GEMM (bf16 KIND 0, e4m3 KIND 1): C [M][NN] = A [M][K] B [NN][K]^T, tiles 128 x N, clusters of
    CM x CN CTAs (CM row blocks x CN column blocks) whose A / B tiles TMA multicasts (each CTA loads 1 / CN of its A rows, 1 / CM
    of its B rows); one CTA an SM walks the cluster tiles (grouped by GROUPM). Warps: 0 the loads (lane 0), 1 the mmas (lane 0),
    2..5 the epilogue; two accumulators of N columns in tensor memory, so a tile's epilogue overlaps the next one's mmas.

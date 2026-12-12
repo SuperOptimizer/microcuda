@@ -1,7 +1,7 @@
 #!/bin/sh
-# x64cuda.sh DIR [test...]: the tests of tests/cuda.sh (mcuda, the CUDA run time that runs PTX on the CPU) built
-# for x86-64 Linux against the library `mkcuda.sh` installed in DIR/linux-x64/cuda, and run on an x86-64
-# machine: every tests/cuda/NAME.ptx by ptxt, rt_test, and every NAME.cu as a program; each must print NAME.exp.
+# x64cuda.sh DIR [test...]: the tests of cuda/tests/cuda.sh (mcuda, the CUDA run time that runs PTX on the CPU) built
+# for x86-64 Linux against the library `cuda/mkcuda.sh` installed in DIR/linux-x64/cuda, and run on an x86-64
+# machine: every cuda/tests/cuda/NAME.ptx by ptxt, rt_test, and every NAME.cu as a program; each must print NAME.exp.
 #   X64_SSH, X64_DIR as in tests/x64.sh         SECS=seconds allowed for one test (default 300)
 # The programs link libcudart.a, which holds the CPU's run time and the GPU's (cuda/mux): they are told to take
 # the CPU's (MCUDA_BACKEND=cpu), whatever the machine has.
@@ -13,14 +13,14 @@
 #           ldg, which reads a uint2 at an address that is a multiple of 4 and not of 8: ld.global.nc.v2.u32
 #           faults there on a real device ("misaligned address"), the CPU's run time does not mind.
 D=$1; shift
-S=tests/cuda; T=build/x64cuda
+S=cuda/tests/cuda; T=build/x64cuda
 R=${X64_DIR:-/root/x64}/cuda
 CC="$D/mcc --target=x86_64-linux-gnu -mno-glibc"
 L=$D/linux-x64/cuda
 if [ -z "$X64_SSH" ] || [ "$X64_SSH" = local ]; then
-    echo "tests/x64cuda.sh: set X64_SSH (how to reach an x86-64 Linux machine)"; exit 1
+    echo "cuda/tests/x64cuda.sh: set X64_SSH (how to reach an x86-64 Linux machine)"; exit 1
 fi
-[ -f $L/lib/libmcuda.a ] || { echo "tests/x64cuda.sh: no $L/lib/libmcuda.a (make x64 cuda)"; exit 1; }
+[ -f $L/lib/libmcuda.a ] || { echo "cuda/tests/x64cuda.sh: no $L/lib/libmcuda.a (make x64 cuda)"; exit 1; }
 rm -rf $T; mkdir -p $T/run/t $T/out
 backend=cpu; label="cuda (x86-64)"
 if [ -n "$GPU" ]; then backend=gpu; label="cuda (x86-64, GPU)"; fi

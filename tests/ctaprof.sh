@@ -10,7 +10,7 @@ ok() { pass=$((pass + 1)); }
 bad() { fail=$((fail + 1)); echo "FAIL: ctaprof: $1"; }
 [ -e /dev/nvidia0 ] || [ -e /dev/nvidiactl ] || { echo "ctaprof: skipped (no GPU)"; exit 0; }
 mkdir -p $T
-$D/mcc -static -O2 -pthread -isystem $D/cuda/include -o $T/cta tests/ctaprof/cta.cu -L$D/cuda/lib64 -lcudart -lm -lpthread || { bad "build"; rm -rf $T; exit 1; }
+$D/mcc -static -O2 -pthread -isystem $D/cuda/include -o $T/cta cuda/tests/ctaprof/cta.cu -L$D/cuda/lib64 -lcudart -lm -lpthread || { bad "build"; rm -rf $T; exit 1; }
 for s in own driver; do
     rm -f $T/prof.tsv
     if MCUDA_BACKEND=gpu MCUDA_SASS=$s MCUDA_PROF=cta MCUDA_PROF_OUT=$T/prof.tsv $T/cta > $T/out 2> $T/err && grep -q '^bad 0$' $T/out; then ok

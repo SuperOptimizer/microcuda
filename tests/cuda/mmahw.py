@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # mmahw.py: the sums of a floating-point mma as the hardware makes them, found by trying models against what an
-# RTX PRO 4000 (sm_120) gave for the data sets of tests/cuda/hw/mma.txt (inputs and the device's words):
+# RTX PRO 4000 (sm_120) gave for the data sets of cuda/tests/cuda/hw/mma.txt (inputs and the device's words):
 #   - every product a * b is exact, and its exponent is the sum of the two exponents (not that of its top bit);
 #   - E is the largest exponent among c and the products that are not zero;
 #   - every term, c too, is cut toward zero to a multiple of 2^(E - 25): a 24-bit significand at E and two bits;

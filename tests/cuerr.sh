@@ -1,7 +1,7 @@
 #!/bin/sh
-# cuerr.sh DIR: CUDA / C++ diagnostics. tests/cuerr/NAME.cu's first line is "// error: TEXT" (DIR/mcc must fail with TEXT in its
+# cuerr.sh DIR: CUDA / C++ diagnostics. cuda/tests/cuerr/NAME.cu's first line is "// error: TEXT" (DIR/mcc must fail with TEXT in its
 # message) or "// ok" (must compile).
-D=${1:?DIR}; S=tests/cuerr; T=build/test/cuerr; mkdir -p $T
+D=${1:?DIR}; S=cuda/tests/cuerr; T=build/test/cuerr; mkdir -p $T
 pass=0; fail=0
 CU="-isystem $D/cudahw/include -include $D/cudahw/include/mcuda_device.h"
 [ -f $D/cudahw/include/mcuda_device.h ] || CU="-isystem cuda/devinc -include cuda/devinc/mcuda_device.h"

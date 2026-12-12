@@ -1,4 +1,4 @@
-/* tests/tc5/tc5.cu (tests/tc5.sh): tcgen05 (cta_group::1, M 128) GEMM probe for sm_100a / sm_103a.
+/* cuda/tests/tc5/tc5.cu (cuda/tests/tc5.sh): tcgen05 (cta_group::1, M 128) GEMM probe for sm_100a / sm_103a.
    KIND 0 kind::f16 bf16 (K 16 an mma), 1 kind::f8f6f4 e4m3 (K 32), 2 kind::mxf8f6f4 e4m3 scale_vec::1X (K 32, ue8m0 per 32),
    3 kind::mxf4 e2m1 scale_vec::2X (K 64, ue8m0 per 32), 4 kind::mxf4nvf4 e2m1 scale_vec::4X (K 64, ue8m0 per 16).
    Every kind: 32 bytes of K a row an mma, so the shared layout is the same in bytes: a stage BKB = 128 bytes of K (4 mmas),

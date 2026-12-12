@@ -1,12 +1,12 @@
 #!/bin/sh
-# gpu.sh [test...]: the CUDA programs of tests/cuda that are plain CUDA, built by NVIDIA's nvcc and run on a real
-# GPU: what they print must be the same tests/cuda/NAME.exp that mcc's build of them must print on our own run
-# time (tests/cuda.sh). So the expectations are the hardware's, not ours. A program whose first line says
+# gpu.sh [test...]: the CUDA programs of cuda/tests/cuda that are plain CUDA, built by NVIDIA's nvcc and run on a real
+# GPU: what they print must be the same cuda/tests/cuda/NAME.exp that mcc's build of them must print on our own run
+# time (cuda/tests/cuda.sh). So the expectations are the hardware's, not ours. A program whose first line says
 # "mcc only" uses what nvcc does not have and is left out; a line "nvcc: FLAGS" in a program adds flags
 # (-arch=sm_86 is given unless they name another).
 #   CUDA_SSH="ssh -p PORT user@host"  the machine with the GPU (its nvcc: NVCC, default /usr/local/cuda/bin/nvcc)
 #   CUDA_DIR  a directory there to work in (default /root/tcu)     UPDATE=1  write the .exp files from what the GPU prints
-S=tests/cuda; R=${CUDA_DIR:-/root/tcu}; N=${NVCC:-/usr/local/cuda/bin/nvcc}
+S=cuda/tests/cuda; R=${CUDA_DIR:-/root/tcu}; N=${NVCC:-/usr/local/cuda/bin/nvcc}
 [ -n "$CUDA_SSH" ] || { echo "gpu: set CUDA_SSH"; exit 2; }
 if [ $# -gt 0 ]; then tests="$*"; else tests=$(for f in $S/*.cu; do basename $f .cu; done); fi
 pass=0; fail=0; list=

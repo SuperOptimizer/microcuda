@@ -1,4 +1,4 @@
-/* Loops and divergence on a GPU whose lanes go by masks (amd/pg.h): a loop whose count differs per lane, one with
+/* Loops and divergence on a GPU whose lanes go by masks (cuda/amd/pg.h): a loop whose count differs per lane, one with
    a break, nested ones, and a loop around a branch; each against the host. */
 #include <stdio.h>
 #include <cuda_runtime.h>

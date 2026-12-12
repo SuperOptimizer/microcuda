@@ -1,7 +1,7 @@
 /* amdtool.c - the AMD back end's own tool (for testing; not part of the run time):
      amdtool enc FILE          each line "FORMAT instruction" (gcn_ops.txt): parsed, encoded, and printed back
-                               with its bytes as "text ; [0x..,0x..]" (tests/amd/enccheck.sh compares with an assembler)
-     amdtool run-vadd [ASM]    the spike: a vector add written in assembler (amd/t/vadd.s), dispatched on the first
+                               with its bytes as "text ; [0x..,0x..]" (cuda/tests/amd/enccheck.sh compares with an assembler)
+     amdtool run-vadd [ASM]    the spike: a vector add written in assembler (cuda/amd/t/vadd.s), dispatched on the first
                                GPU through the KFD (kfd.c), its result checked
      amdtool info              the GPUs the KFD shows */
 #include "gcn.h"
@@ -150,14 +150,14 @@ static int cmd_run_vadd(const char *fn)
     struct gcn_target t;
     struct gmi mi[256];
     unsigned char *code, *mem;
-    char *text = slurp(fn ? fn : "amd/t/vadd.s");
+    char *text = slurp(fn ? fn : "cuda/amd/t/vadd.s");
     float *a, *b, *c;
     struct kd *K;
     struct amd_dispatch D;
     long long id;
     char *ka;
     if (!text) {
-        fprintf(stderr, "amdtool: no %s\n", fn ? fn : "amd/t/vadd.s");
+        fprintf(stderr, "amdtool: no %s\n", fn ? fn : "cuda/amd/t/vadd.s");
         return 1;
     }
     if (!amd_open(&devs, &nd, &why)) {

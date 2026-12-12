@@ -1,4 +1,4 @@
-/* The first process of the test machine of tests/cuda.sh: for every name in /tests runs /bin/ptxt /t/NAME.ptx
+/* The first process of the test machine of cuda/tests/cuda.sh: for every name in /tests runs /bin/ptxt /t/NAME.ptx
    (or /bin/NAME, if there is such a program) as "== name ==", its standard output, "== name: status N ==",
    then turns the machine off. */
 #include <fcntl.h>

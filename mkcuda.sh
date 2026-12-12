@@ -1,5 +1,5 @@
 #!/bin/sh
-# mkcuda.sh MCC DIR: build mcuda, the CUDA runtime that runs PTX on the CPU (cuda/), with MCC, for this machine
+# cuda/mkcuda.sh MCC DIR: build mcuda, the CUDA runtime that runs PTX on the CPU (cuda/), with MCC, for this machine
 # and for Linux (aarch64, and x86-64 when DIR/linux-x64 holds its C library), and install it: the headers under DIR/cuda/include, where the compiler looks for them when it
 # reads a .cu file, and again beside each library, DIR/host/cuda/{include,lib} and DIR/linux/cuda/{include,lib};
 # the library is libmcuda.a. A program links it after its own objects: mcc --hosted ... DIR/host/cuda/lib/libmcuda.a
@@ -8,7 +8,7 @@
 # built on mcc's own C library, and libcudart.a, which is both and takes the GPU when the driver finds one
 # (cuda/mux/mkmux.sh).
 #
-# mkcuda.sh MCC DIR hw: build mcudahw instead, the same run time on NVIDIA's driver (cuda/hw), for the machine
+# cuda/mkcuda.sh MCC DIR hw: build mcudahw instead, the same run time on NVIDIA's driver (cuda/hw), for the machine
 # this runs on, an x86-64 Linux with the driver: the kernels then run on its GPU. MCC must compile for that
 # machine and its C library as it stands (HWCC: the command, default MCC). Installed like NVIDIA's toolkit
 # under DIR/cudahw: include, and lib64 with libcudart.a (all of it), libcublasLt.a and libstdc++.a (nothing).

@@ -1,4 +1,4 @@
-gpuptx: the PTX tests on a real GPU (tests/cuda/gpuptx.sh, gpuptx.c), and what is known to differ.
+gpuptx: the PTX tests on a real GPU (cuda/tests/cuda/gpuptx.sh, gpuptx.c), and what is known to differ.
 Last run: RTX PRO 4000 Blackwell (sm_120), driver 595, CUDA 13.2, x86_64 Linux. 18 of the 23 tests print
 exactly their .exp: all nine g_* (every instruction of gen.py: integers, f32/f64 in the four rounding modes,
 cvt with .sat/.ftz and what is not a number, the 8- and 4-bit formats, mma in every shape with the
@@ -48,7 +48,7 @@ Where the hardware was found to differ from what the tests first said, and what 
   cancel. This is left so by default, because the cut is a property of one generation of the hardware and
   the rounded sum is the better one; MCUDA_MMA_HW=1 in the environment (mc_mma_hw(1) in a program, a line
   "//! hw" in a test for ptxt) makes the engine cut as the device does, interpreter and JIT alike.
-  tests/cuda/mmahw.py says exactly what the device does, and tests/cuda/hw/mma.txt has 18688 of its words
+  cuda/tests/cuda/mmahw.py says exactly what the device does, and cuda/tests/cuda/hw/mma.txt has 18688 of its words
   (146 sets of random data with full significands, wide and narrow ranges of exponents, zeros, subnormal
   numbers, sums that cancel), all of which that model gives; h_mma.ptx is those sets as a test that runs with
   the switch, and the device prints the same for it. Modelled, and every word the device's: m16n8k16 and

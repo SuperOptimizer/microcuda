@@ -1,13 +1,13 @@
 #!/bin/sh
 # asanrt.sh DIR [test...]: mcuda, the CUDA run time that runs PTX on the CPU (cuda/), built by the system's compiler
-# with the address and undefined-behaviour sanitizers, against tests/cuda as tests/cuda.sh runs it on this machine:
+# with the address and undefined-behaviour sanitizers, against cuda/tests/cuda as cuda/tests/cuda.sh runs it on this machine:
 # every NAME.ptx by ptxt, rt_test, and every NAME.cu compiled by DIR/mcc (-mglibc) and linked with that run time;
 # each must print NAME.exp and no sanitizer may complain. x86-64 Linux with the GNU C library (the run time's three
-# names from mcc's own library are in tests/cuda/asanshim.c). What the kernels do is run by the engine, so a kernel
+# names from mcc's own library are in cuda/tests/cuda/asanshim.c). What the kernels do is run by the engine, so a kernel
 # that reads outside its memory is seen only if the result changes (a neighbour here is not what it is elsewhere).
 #   CC=cc   the system's compiler
 D=${1:?DIR}; shift
-S=tests/cuda; T=build/test/asanrt
+S=cuda/tests/cuda; T=build/test/asanrt
 mkdir -p $T/obj
 C="${CC:-cc} -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1 -w"
 ASAN_OPTIONS=detect_leaks=0:${ASAN_OPTIONS:-}; UBSAN_OPTIONS=print_stacktrace=1:${UBSAN_OPTIONS:-}

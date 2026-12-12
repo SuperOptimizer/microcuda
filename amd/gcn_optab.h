@@ -1,4 +1,4 @@
-/* gcn_optab.h: made by amd/mkoptab.py from amd/gcn_ops.txt. G(FORMAT, ENUM, gfx10, gfx11, gfx12, gfx942,
+/* gcn_optab.h: made by cuda/amd/mkoptab.py from cuda/amd/gcn_ops.txt. G(FORMAT, ENUM, gfx10, gfx11, gfx12, gfx942,
    and the names on gfx10, gfx11, gfx12, gfx942); -1: the target has none. */
 G(SOP2, S_ADD_U32, 0, 0, 0, 0, "s_add_u32", "s_add_u32", "s_add_co_u32", "s_add_u32")
 G(SOP2, S_SUB_U32, 1, 1, 1, 1, "s_sub_u32", "s_sub_u32", "s_sub_co_u32", "s_sub_u32")

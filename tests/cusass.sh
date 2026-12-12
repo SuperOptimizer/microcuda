@@ -7,7 +7,7 @@ D=${1:?DIR}; T=build/test/cusass; fail=0
 mkdir -p $T
 while read want opts; do
     $D/mcc ${MCC_FLAGS:--mglibc} -O2 -isystem cuda/devinc -include cuda/devinc/mcuda_device.h --cuda-arch=1200a $opts \
-        -c tests/cufp/minmax.cu -o $T/minmax.o || { echo "FAIL cusass [$opts]: does not compile"; fail=1; continue; }
+        -c cuda/tests/cufp/minmax.cu -o $T/minmax.o || { echo "FAIL cusass [$opts]: does not compile"; fail=1; continue; }
     got=$(grep -c __mcuda_sass_own $T/minmax.o)
     [ "$got" = "$want" ] || { echo "FAIL cusass [$opts]: __mcuda_sass_own named in $got places of the object, want $want"; fail=1; }
 done <<'LIST'

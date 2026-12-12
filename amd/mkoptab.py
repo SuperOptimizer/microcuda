@@ -132,7 +132,7 @@ def main():
         bad = [TARGETS[i][0] for i in range(len(TARGETS)) if ops[i] < 0]
         if bad:
             sys.stderr.write('%s: none on %s\n' % (name, ' '.join(bad)))
-    print('/* gcn_optab.h: made by amd/mkoptab.py from amd/gcn_ops.txt. G(FORMAT, ENUM, gfx10, gfx11, gfx12, gfx942,')
+    print('/* gcn_optab.h: made by cuda/amd/mkoptab.py from cuda/amd/gcn_ops.txt. G(FORMAT, ENUM, gfx10, gfx11, gfx12, gfx942,')
     print('   and the names on gfx10, gfx11, gfx12, gfx942); -1: the target has none. */')
     for fmt, name, ops, names in rows:
         print('G(%s, %s, %s, %s)' % (fmt, name.upper(), ', '.join('%d' % o for o in ops),

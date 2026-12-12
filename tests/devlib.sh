@@ -5,7 +5,7 @@
 # code calls sinpi, which nothing defines", and ufsm's FFT twiddle table stayed unwritten.)
 D=${1:?DIR}; T=build/test/devlib; mkdir -p $T; LC_ALL=C; export LC_ALL
 H=cuda/devinc/mcuda_device.h; L=$D/cudahw/lib64/libcudart.a
-[ -f $L ] || { echo "FAIL devlib: no $L (mkcuda.sh MCC DIR hw)"; exit 1; }
+[ -f $L ] || { echo "FAIL devlib: no $L (cuda/mkcuda.sh MCC DIR hw)"; exit 1; }
 awk '/^extern "C" \{/ { f = 1; next } f && /^\}/ { f = 0 } f' $H | tr ';' '\n' | awk '
     BEGIN { print "__global__ void devlib_k(double *o, int *io, const double *in) {"; print "    double d = in[0], d2 = 0, acc = 0; float f = (float)in[1], f2 = 0; int i = io[0], i2 = 0;" }
     /\(/ { s = $0; sub(/^ +/, "", s); p = index(s, "("); head = substr(s, 1, p - 1); args = substr(s, p + 1); sub(/\).*/, "", args)

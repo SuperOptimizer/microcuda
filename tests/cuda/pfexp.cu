@@ -1,7 +1,7 @@
 // mcc: --cuda-fast-math
 /* --cuda-fast-math float math as nvcc's -use_fast_math writes it (ptx.c fast_libm; MCC_NOFASTEXP: the device library): expf /
    __expf / exp2f / exp10f (ex2.approx), logf / __logf / log2f / log10f (lg2.approx), sinf / cosf (sin / cos.approx), powf (__powf).
-   tests/cudaqemu.sh takes the first-line "// mcc: FLAGS"; MCC_NOFASTEXP=1 runs the library forms. Against the host, to 4e-6
+   cuda/tests/cudaqemu.sh takes the first-line "// mcc: FLAGS"; MCC_NOFASTEXP=1 runs the library forms. Against the host, to 4e-6
    relative + the argument's own rounding (|x| 2^-22 for exponentials, 2^-20 absolute for sin / cos on [-pi, pi]). */
 #include <stdio.h>
 #include <math.h>

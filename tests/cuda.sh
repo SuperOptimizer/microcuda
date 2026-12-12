@@ -1,19 +1,19 @@
 #!/bin/sh
-# cuda.sh DIR [test...]: tests of mcuda, the CUDA runtime that runs PTX on the CPU, as mkcuda.sh installed it in
-# DIR. Every tests/cuda/NAME.ptx is run by tests/cuda/ptxt.c (the kernels its "//! run" lines name) and must
-# print tests/cuda/NAME.exp; rt_test.c, the test of the runtime's C interface, must print rt_test.exp, and every NAME.cu,
+# cuda.sh DIR [test...]: tests of mcuda, the CUDA runtime that runs PTX on the CPU, as cuda/mkcuda.sh installed it in
+# DIR. Every cuda/tests/cuda/NAME.ptx is run by cuda/tests/cuda/ptxt.c (the kernels its "//! run" lines name) and must
+# print cuda/tests/cuda/NAME.exp; rt_test.c, the test of the runtime's C interface, must print rt_test.exp, and every NAME.cu,
 # a CUDA program compiled by DIR/mcc and linked with the runtime, e2e.exp. First
 # on this machine (mcc --hosted), then the same programs built for aarch64 Linux, in DIR/mvm.
 #   KERNEL=dir   the kernel tree (arch/arm64/boot/Image and usr/gen_init_cpio), default linux/mb10 of the main tree
 #   LINUX=0      leave the Linux half out        ACCEL=hvf|emu        SECS=seconds allowed for the boot
 # On a Mac the programs run their kernels on its GPU where Metal can (cuda/metal.c; MCUDA_BACKEND=cpu: on the CPU); the
 # PTX files, which test the engine on buffers of the host, always run on the CPU.
-# The g_*.ptx and their .exp were written by tests/cuda/gen.py from reference semantics, not by the engine;
+# The g_*.ptx and their .exp were written by cuda/tests/cuda/gen.py from reference semantics, not by the engine;
 # x_*.ptx are second modules that other tests load.
 D=$1; shift
 K=${KERNEL:-linux/mb10}
 T=build/test/cuda/run
-S=tests/cuda
+S=cuda/tests/cuda
 mkdir -p $T
 pass=0; fail=0
 if [ $# -gt 0 ]; then tests="$*"; else

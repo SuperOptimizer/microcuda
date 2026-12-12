@@ -1,4 +1,4 @@
-/* tests/tc5/q8.cu (tests/tc5.sh): the fp8 mma.sync (m16n8k32, f32 sums; e4m3 / e5m2 for each operand) against a C
+/* cuda/tests/tc5/q8.cu (cuda/tests/tc5.sh): the fp8 mma.sync (m16n8k32, f32 sums; e4m3 / e5m2 for each operand) against a C
    reference. sm_100 / sm_103 have no fp8 mma.sync of their own: ptxas and px make each fp8 pair f16 and do two
    HMMA.16816 there. Prints "ok" or what differs. */
 #include <cuda_runtime.h>

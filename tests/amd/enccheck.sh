@@ -1,5 +1,5 @@
 #!/bin/sh
-# enccheck.sh AMDTOOL OPS [MCPU [GFXV]]: every instruction of OPS (amd/gcn_ops.txt) through amdtool's encoder, compared
+# enccheck.sh AMDTOOL OPS [MCPU [GFXV]]: every instruction of OPS (cuda/amd/gcn_ops.txt) through amdtool's encoder, compared
 # with LLVM's assembler (LLVM_MC, default llvm-mc; a check only). Prints the differences; exit 1 if any.
 T=$1; OPS=$2; CPU=${3:-gfx1030}; V=${4:-100300}
 MC=${LLVM_MC:-llvm-mc}
