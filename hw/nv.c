@@ -1600,6 +1600,10 @@ static CUresult nv_EventRecordWithFlags(CUhandle e, CUhandle s, unsigned flags)
     st = SS(v, s);
     memcpy(ev->val, st->w, sizeof ev->val);
     if (st->last && !v->cap) { /* (the stream's last work a copy or a lane's kernels: that channel records it, and its time) */
+        if (ev->slot >= 0) /* (a timed event after a wait for another stream's: its time after that work, as libcuda's - recon's
+                              gpu.phase, timed from an event after the wait for its upload on a copy engine, counted the
+                              upload: 1.6 s vs 0.85 on libcuda, 2026-12-18) */
+            pre_on(v, st, st->last);
         u64 x = nvrm_chan_record(v->d, st->last, ev->slot >= 0 ? v->tsva + 16ull * ev->slot : 0);
         ev->val[st->last] = st->v[st->last] = x;
         if (IS_CC(st->last))
