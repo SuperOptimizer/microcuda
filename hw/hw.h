@@ -120,6 +120,7 @@ extern struct HwDriver hw;
 /* MCUDA_DRY=1 (dry.c): the driver's table made dry - nothing done on the GPU; HW_DRY_SKIP: job_compile's answer for a
    kernel only the driver's compiler makes (not made in a dry run, nor cached) */
 extern int hw_dry_on;
+extern int hw_nvrm_on; /* the driver is nvrm (nv.c), asked for or by default */
 #define HW_DRY_SKIP 0x7d7d
 #define HW_MAXDEV 16
 extern int hw_ndev;

@@ -876,17 +876,13 @@ static char *inline_calls(const char *text)
     return o.p;
 }
 
-/* MCUDA_DRIVER=nvrm: no driver's vprintf. A call appends a record to a buffer of pinned host memory at a fixed
-   address (nvrm/nvrm.h: NVRM_PRINTF_VA; the first 64 bytes: the next free offset, the capacity), which nv.c
+/* Under nvrm (asked for, or drv.c's default: hw_nvrm_on) there is no driver's vprintf. A call appends a record to a
+   buffer of pinned host memory at a fixed address (nvrm/nvrm.h: NVRM_PRINTF_VA; the first 64 bytes: the next free offset, the capacity), which nv.c
    prints after a synchronisation: a record is its length (written last), 0, the format's address, the arguments. */
 static int nvrm_printf(void)
 {
-    static int v = -1;
-    if (v < 0) {
-        const char *e = getenv("MCUDA_DRIVER");
-        v = e && !strcmp(e, "nvrm");
-    }
-    return v;
+    const char *e = getenv("MCUDA_DRIVER");
+    return hw_nvrm_on || (e && !strcmp(e, "nvrm"));
 }
 static const char nvprintf_ptx[] =
     ".func (.param .b32 r) __mcuda_nvprintf(.param .b64 f, .param .b64 a, .param .b32 n)\n{\n"

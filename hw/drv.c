@@ -8,6 +8,7 @@
 #include <unistd.h>
 
 struct HwDriver hw;
+int hw_nvrm_on;
 int hw_ndev;
 CUdevice hw_devs[HW_MAXDEV];
 CUhandle hw_ctxs[HW_MAXDEV];
@@ -150,6 +151,7 @@ static int open_driver(void)
                 goto libcuda;
             }
             hw.lib = 0;
+            hw_nvrm_on = 1;
             goto opened;
         } else if (drv && drv[0] && strcmp(drv, "libcuda")) {
             snprintf(why, sizeof why, "MCUDA_DRIVER=%s: it is nvrm or libcuda", drv);
