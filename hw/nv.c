@@ -1089,7 +1089,8 @@ static CUresult nv_DeviceTotalMem(size_t *t, CUdevice d)
     RET(OK);
 }
 
-/* cuDeviceGetAttribute of an RTX 5060 Ti (sm_120, driver 595), 1..148; the device's own where it has them */
+/* cuDeviceGetAttribute of an RTX 5060 Ti (sm_120, driver 595), 1..148; the device's own where it has them. 13 (clockRate, the
+   SMs' boost clock, 2692 MHz) stays the 5060 Ti's: the driver's open controls do not say it, and who needs the clock measures it */
 static const int attr120[149] = {
     0, 1024, 1024, 1024, 64, 2147483647, 65535, 65535, 49152, 65536, 32, 2147483647, 65536, 2692000, 512, 1, 36, 0, 0, 1,
     0, 131072, 131072, 65536, 16384, 16384, 16384, 32768, 32768, 2048, 512, 1, 0, 3, 0, 0, 14001000, 128, 33554432, 1536, 2,
@@ -1116,6 +1117,13 @@ static CUresult nv_DeviceGetAttribute(int *v, int a, CUdevice d)
     case 50: *v = dom; break;
     case 37: *v = bw; break;
     case 38: *v = l2; break;
+    case 36: { /* (memoryClockRate, asked for once: every card said the 5060 Ti's 14001 MHz, an RTX 3090's is 9751) */
+        static int khz[HW_MAXDEV];
+        if (!khz[d])
+            khz[d] = (r = nvrm_mem_khz(devs[d].d)) > 0 ? r : attr120[36];
+        *v = khz[d];
+        break;
+    }
     case 75: *v = maj; break;
     case 76: *v = min; break;
     case 89: *v = 0; break; /* (no driver compiler cache, no peer...) */
